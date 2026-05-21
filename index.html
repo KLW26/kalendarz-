@@ -269,11 +269,11 @@
 <div class="panel">
   <div style="flex:1;min-width:160px;">
     <div class="plbl">Tytuł</div>
-    <input id="pTitle" class="pinp" value="SEZON 2" style="width:100%;" oninput="render()">
+    <input id="pTitle" class="pinp" value="SEZON 2" style="width:100%;" oninput="saveAndRender()">
   </div>
   <div style="flex:1;min-width:160px;">
     <div class="plbl">Podtytuł</div>
-    <input id="pSub" class="pinp" value="KALENDARZ" style="width:100%;" oninput="render()">
+    <input id="pSub" class="pinp" value="KALENDARZ" style="width:100%;" oninput="saveAndRender()">
   </div>
 </div>
 
@@ -393,40 +393,135 @@ const TCOLS={
   emerald:{gp:'#00c850',sp:'#c0783a',ca:'#2a4a2a'}
 };
 
+// URL Twojej bazy Firebase
+const DB_URL = "https://kalendarzklw-default-rtdb.europe-west1.firebasedatabase.app/calendar.json";
+
 let T='neon';
 let tableStyle='default';
 let bgMode='default'; 
 let uploadedBgData = ""; 
-let nid=14;
-let races=[
-  {id:1,r:'PRE',f:'🇶🇦',n:'LOSAIL',d:'02 MAR',t:'20:15',y:'pre',ds:'PRE-SEASON RACE',w:'JULIAN JACKOWSKI'},
-  {id:2,r:'R01',f:'🇸🇬',n:'SINGAPORE',d:'09 MAR',t:'21:15',y:'grand',ds:'',w:'JAN CISZYŃSKI'},
-  {id:3,r:'R02',f:'🇧 Bahrain',f:'🇧🇭',n:'BAHRAIN',d:'16 MAR',t:'21:15',y:'anulowany',ds:'ANULOWANY!!',w:''},
-  {id:4,r:'R03',f:'🇳🇱',n:'ZANDVOORT',d:'23 MAR',t:'18:00',y:'sprint',ds:'S: K. KLONOWSKI',w:'HUBERT DUNIKOWSKI'},
-  {id:5,r:'R04',f:'🇲🇽',n:'MEXICO',d:'30 MAR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
-  {id:6,r:'R05',f:'🇲🇨',n:'MONACO',d:'06 APR',t:'18:00',y:'grand',ds:'',w:'MATEUSZ GIEREK'},
-  {id:7,r:'R06',f:'🇧🇪',n:'SPA-FRANCORCHAMPS',d:'13 APR',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
-  {id:8,r:'R07',f:'🇧🇷',n:'INTERLAGOS',d:'20 APR',t:'18:00',y:'grand',ds:'',w:'DOMINIK RODZIK'},
-  {id:9,r:'R08',f:'🇺🇸',n:'MIAMI',d:'27 APR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
-  {id:10,r:'R09',f:'🇸🇦',n:'JEDDAH',d:'04 MAY',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
-  {id:11,r:'R10',f:'🇭🇺',n:'HUNGARORING',d:'11 MAY',t:'21:15',y:'grand',ds:'',w:'JANEK BURZYKOWSKI'},
-  {id:12,r:'R11',f:'🇪🇸',n:'BARCELONA',d:'18 MAY',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
-  {id:13,r:'R12',f:'🇦🇺',n:'MELBOURNE',d:'25 MAY',t:'18:30',y:'grand',ds:'',w:''}
-];
+let bgOpacityValue = 0;
+let bgColorValue = "#0a0a0a";
+let nid=1;
+let races=[];
 
 const SF={gp:1,sprint:1,pre:0,canc:0};
+
+// Funkcja zapisująca kompletny stan do Firebase
+function saveToFirebase(){
+  const dataToSave = {
+    title: q('#pTitle').value,
+    sub: q('#pSub').value,
+    theme: T,
+    tableStyle: tableStyle,
+    bgMode: bgMode,
+    bgColor: bgColorValue,
+    bgOpacity: bgOpacityValue,
+    uploadedBg: uploadedBgData, // Uwaga: duże pliki graficzne mogą spowolnić zapis, ale przy małych działa super
+    races: races,
+    nid: nid
+  };
+
+  fetch(DB_URL, {
+    method: 'PUT',
+    body: JSON.stringify(dataToSave),
+    headers: { 'Content-Type': 'application/json' }
+  })
+  .then(() => showXS('☁ Zapisano w bazie'))
+  .catch(err => { console.error(err); showXS('✗ Błąd zapisu bazy'); });
+}
+
+// Pobieranie danych z Firebase podczas uruchomienia strony
+function loadFromFirebase(){
+  showXS('⏳ Ładowanie z bazy...');
+  fetch(DB_URL)
+    .then(res => res.json())
+    .then(data => {
+      if(data) {
+        if(data.title !== undefined) q('#pTitle').value = data.title;
+        if(data.sub !== undefined) q('#pSub').value = data.sub;
+        if(data.theme) T = data.theme;
+        if(data.tableStyle) {
+          tableStyle = data.tableStyle;
+          q('#pTableStyle').value = data.tableStyle;
+        }
+        if(data.bgMode) bgMode = data.bgMode;
+        if(data.bgColor) {
+          bgColorValue = data.bgColor;
+          q('#bgColor').value = data.bgColor;
+        }
+        if(data.bgOpacity !== undefined) {
+          bgOpacityValue = data.bgOpacity;
+          q('#bgOpacity').value = data.bgOpacity;
+        }
+        if(data.uploadedBg) uploadedBgData = data.uploadedBg;
+        if(data.races) races = data.races;
+        if(data.nid) nid = data.nid;
+
+        // Aktualizacja UI przycisków motywu
+        document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+        const activeBtn = document.querySelector(`.theme-btn.${T}`);
+        if(activeBtn) activeBtn.classList.add('active');
+
+        // Aktualizacja UI przycisków tła
+        document.querySelectorAll('.bg-btn').forEach(b=>b.classList.remove('active'));
+        q('#bgColor').style.display = (bgMode === 'solid') ? 'block' : 'none';
+        if(bgMode === 'default') q('#bgBtnDefault').classList.add('active');
+        if(bgMode === 'solid') q('#bgBtnSolid').classList.add('active');
+        if(bgMode === 'upload') q('#bgBtnUpload').classList.add('active');
+
+        updateBgOpacity();
+        applyBgSettings();
+        render();
+        showXS('✓ Dane załadowane');
+      } else {
+        // Jeśli baza jest pusta, załaduj domyślne wyścigi początkowe
+        loadDefaultRaces();
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      showXS('✗ Błąd ładowania, używam lokalnych danych');
+      loadDefaultRaces();
+    });
+}
+
+function loadDefaultRaces() {
+  nid=14;
+  races=[
+    {id:1,r:'PRE',f:'🇶🇦',n:'LOSAIL',d:'02 MAR',t:'20:15',y:'pre',ds:'PRE-SEASON RACE',w:'JULIAN JACKOWSKI'},
+    {id:2,r:'R01',f:'🇸🇬',n:'SINGAPORE',d:'09 MAR',t:'21:15',y:'grand',ds:'',w:'JAN CISZYŃSKI'},
+    {id:3,r:'R02',f:'🇧🇭',n:'BAHRAIN',d:'16 MAR',t:'21:15',y:'anulowany',ds:'ANULOWANY!!',w:''},
+    {id:4,r:'R03',f:'🇳🇱',n:'ZANDVOORT',d:'23 MAR',t:'18:00',y:'sprint',ds:'S: K. KLONOWSKI',w:'HUBERT DUNIKOWSKI'},
+    {id:5,r:'R04',f:'🇲🇽',n:'MEXICO',d:'30 MAR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+    {id:6,r:'R05',f:'🇲🇨',n:'MONACO',d:'06 APR',t:'18:00',y:'grand',ds:'',w:'MATEUSZ GIEREK'},
+    {id:7,r:'R06',f:'🇧🇪',n:'SPA-FRANCORCHAMPS',d:'13 APR',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
+    {id:8,r:'R07',f:'🇧🇷',n:'INTERLAGOS',d:'20 APR',t:'18:00',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+    {id:9,r:'R08',f:'🇺🇸',n:'MIAMI',d:'27 APR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+    {id:10,r:'R09',f:'🇸🇦',n:'JEDDAH',d:'04 MAY',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
+    {id:11,r:'R10',f:'🇭🇺',n:'HUNGARORING',d:'11 MAY',t:'21:15',y:'grand',ds:'',w:'JANEK BURZYKOWSKI'},
+    {id:12,r:'R11',f:'🇪🇸',n:'BARCELONA',d:'18 MAY',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+    {id:13,r:'R12',f:'🇦🇺',n:'MELBOURNE',d:'25 MAY',t:'18:30',y:'grand',ds:''}
+  ];
+  render();
+}
+
+function saveAndRender(){
+  render();
+  saveToFirebase();
+}
 
 function setTheme(theme){
   T=theme;
   document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
   document.querySelector(`.theme-btn.${theme}`).classList.add('active');
   applyBgSettings();
-  render();
+  saveAndRender();
 }
 
 function updateTableStyle(){
   tableStyle = q('#pTableStyle').value;
-  render();
+  saveAndRender();
 }
 
 function setBgMode(mode){
@@ -439,6 +534,7 @@ function setBgMode(mode){
   if(mode === 'upload' && uploadedBgData) q('#bgBtnUpload').classList.add('active');
   
   applyBgSettings();
+  saveToFirebase();
 }
 
 function loadBgImage(e){
@@ -451,20 +547,32 @@ function loadBgImage(e){
     document.querySelectorAll('.bg-btn').forEach(b=>b.classList.remove('active'));
     q('#bgBtnUpload').classList.add('active');
     applyBgSettings();
+    saveToFirebase();
   };
   reader.readAsDataURL(file);
 }
 
 function updateBgColor(){
-  if(bgMode === 'solid') applyBgSettings();
+  bgColorValue = q('#bgColor').value;
+  if(bgMode === 'solid') {
+    applyBgSettings();
+    saveToFirebase();
+  }
 }
 
 function updateBgOpacity(){
-  const val = q('#bgOpacity').value;
-  q('#bgOpacityVal').textContent = val + '%';
+  bgOpacityValue = q('#bgOpacity').value;
+  q('#bgOpacityVal').textContent = bgOpacityValue + '%';
   const color = (T === 'ice') ? '255,255,255' : '0,0,0';
-  q('#cOverlay').style.background = `rgba(${color}, ${val / 100})`;
+  q('#cOverlay').style.background = `rgba(${color}, ${bgOpacityValue / 100})`;
 }
+
+// Debounce zapisu przez suwak opacity, aby nie spamować bazy przy przesuwaniu
+let opacityTimeout;
+q('#bgOpacity').addEventListener('input', () => {
+  clearTimeout(opacityTimeout);
+  opacityTimeout = setTimeout(saveToFirebase, 500);
+});
 
 function applyBgSettings(){
   const cc = q('#CC');
@@ -473,7 +581,7 @@ function applyBgSettings(){
     cc.style.backgroundColor = '';
   } else if(bgMode === 'solid'){
     cc.style.backgroundImage = 'none';
-    cc.style.backgroundColor = q('#bgColor').value;
+    cc.style.backgroundColor = bgColorValue;
   } else if(bgMode === 'upload' && uploadedBgData){
     cc.style.backgroundImage = `url(${uploadedBgData})`;
   }
@@ -536,7 +644,10 @@ function render(){
     <div class="c-legitem"><div class="c-legdot" style="background:${tc.ca}"></div>Anulowany</div>`;
 }
 
-function del(id){races=races.filter(r=>r.id!==id);render();}
+function del(id){
+  races=races.filter(r=>r.id!==id);
+  saveAndRender();
+}
 
 function addRace(){
   const rr=q('#aR').value.trim().toUpperCase();
@@ -546,7 +657,7 @@ function addRace(){
     d:q('#aD').value.trim().toUpperCase(),t:q('#aT').value.trim(),
     y:q('#aY').value,ds:'',w:q('#aW').value.trim().toUpperCase()});
   ['#aR','#aF','#aN','#aD','#aT','#aW'].forEach(s=>q(s).value='');
-  render();
+  saveAndRender();
 }
 
 function showXS(m){const e=q('#xs');e.textContent=m;e.style.opacity='1';setTimeout(()=>e.style.opacity='0',2500);}
@@ -576,7 +687,7 @@ function xSVG(){
   const BG={neon:'#0b0d12',gold:'#080600',ice:'#f2f5f9',carbon:'#111',emerald:'#030a05'};
   const ACC={neon:'#00d4e8',gold:'#d4af37',ice:'#1a3a6b',carbon:'#e8000d',emerald:'#00c850'};
   const TX={neon:'#e8edf5',gold:'#e8d080',ice:'#0d1b3e',carbon:'#eeeeee',emerald:'#b7e4c7'};
-  const bg= (bgMode==='solid') ? q('#bgColor').value : BG[T], acc=ACC[T], tx=TX[T];
+  const bg= (bgMode==='solid') ? bgColorValue : BG[T], acc=ACC[T], tx=TX[T];
   const isLight=T==='ice';
 
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
@@ -585,7 +696,7 @@ function xSVG(){
   if(bgMode==='upload' && uploadedBgData) {
     s+=`<image href="${uploadedBgData}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" />`;
     const ovColor = isLight ? '255,255,255' : '0,0,0';
-    const ovOp = q('#bgOpacity').value / 100;
+    const ovOp = bgOpacityValue / 100;
     if(ovOp > 0) s+=`<rect width="${W}" height="${H}" fill="rgba(${ovColor},${ovOp})"/>`;
   }
 
@@ -691,6 +802,7 @@ ${styles}<style>body{margin:0;padding:40px;background:#060606;display:flex;justi
   showXS('✓ HTML pobrano!');
 }
 
-render();
+// Inicjalizacja ładowania z Firebase przy starcie strony
+loadFromFirebase();
 </script>
 </body></html>
