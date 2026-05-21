@@ -26,6 +26,16 @@
 .theme-btn:hover{transform:translateY(-1px);filter:brightness(1.2);}
 .theme-btn.active{box-shadow:0 0 12px currentColor;}
 .theme-dot{width:10px;height:10px;border-radius:50%;}
+.theme-btn.pro{
+    background:#060606;
+    border-color:#555;
+    color:#fff;
+}
+
+.theme-btn.pro .theme-dot{
+    background:#fff;
+    box-shadow:0 0 8px #fff;
+}
 
 /* PRZYCISKI TŁA */
 .bg-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
@@ -261,6 +271,100 @@
 .t-emerald .c-delbtn{color:#00c850;}
 .t-emerald .c-foot{border-top:1px solid #0a1a0f;}
 .t-emerald .c-legitem{color:#1a3a20;}
+/* ══ MOTYW: pro ══ */
+.t-pro {
+    background: #060606;
+}
+
+.t-pro .c-overlay {
+    background: rgba(0,0,0,0.4);
+}
+
+.t-pro .c-rows {
+    gap: 8px;
+}
+
+.t-pro .c-row {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.t-pro .c-row:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.t-pro .c-main {
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.t-pro .c-hdcell {
+    color: #888;
+    font-weight: 800;
+}
+
+.t-pro .c-racename {
+    color: #fff;
+    font-weight: 700;
+}
+
+.t-pro .c-badge {
+    background: rgba(0,0,0,0.3);
+    border-color: #555;
+    color: #fff;
+}
+
+/* ── STATYSTYKI ── */
+.stats-panel{background:#0e0e0e;border:1px solid #1e1e1e;padding:14px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;}
+.stat-card{flex:1;min-width:120px;background:#161616;border:1px solid #222;padding:10px 14px;display:flex;flex-direction:column;gap:4px;}
+.stat-val{font-size:28px;font-weight:900;letter-spacing:2px;line-height:1;}
+.stat-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#444;}
+.stat-sub{font-size:10px;font-weight:600;letter-spacing:.06em;color:#555;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── WYSZUKIWANIE ── */
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-input{width:100%;background:#161616;border:1px solid #252525;color:#bbb;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;height:32px;padding:0 9px 0 30px;outline:none;letter-spacing:.04em;}
+.search-input:focus{border-color:#333;}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#444;font-size:13px;pointer-events:none;}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#444;cursor:pointer;font-size:14px;display:none;}
+
+/* ── DRAG & DROP ── */
+.c-row.dragging{opacity:.4;cursor:grabbing;}
+.c-row.drag-over{border-top:2px solid #00d4e8 !important;}
+.drag-handle{cursor:grab;color:#333;padding:0 4px;font-size:14px;user-select:none;transition:color .15s;}
+.drag-handle:hover{color:#666;}
+
+/* ── MODAL EDYCJI ── */
+.edit-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.edit-modal{background:#0e0e0e;border:1px solid #2a2a2a;padding:24px;width:480px;max-width:95vw;position:relative;}
+.edit-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+.edit-modal-title .close-btn{background:none;border:none;color:#444;font-size:20px;cursor:pointer;transition:color .15s;}
+.edit-modal-title .close-btn:hover{color:#aaa;}
+.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.edit-field{display:flex;flex-direction:column;gap:4px;}
+.edit-field.full{grid-column:1/-1;}
+.edit-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#444;}
+.edit-inp,.edit-sel{background:#161616;border:1px solid #252525;color:#bbb;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;height:32px;padding:0 9px;outline:none;width:100%;}
+.edit-inp:focus,.edit-sel:focus{border-color:#333;}
+.edit-actions{margin-top:16px;display:flex;gap:8px;justify-content:flex-end;}
+.edit-save{height:32px;padding:0 18px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:none;background:#00d4e8;color:#000;cursor:pointer;transition:filter .15s;}
+.edit-save:hover{filter:brightness(1.15);}
+.edit-cancel{height:32px;padding:0 14px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid #252525;background:#0e0e0e;color:#555;cursor:pointer;transition:all .15s;}
+.edit-cancel:hover{color:#aaa;border-color:#444;}
+
+/* ── DZIŚ BTN ── */
+.today-btn{height:32px;padding:0 10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid #252525;background:#0e0e0e;color:#555;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.today-btn:hover{color:#00d4e8;border-color:#00d4e8;}
+
+/* ── KOLEJNOŚĆ KLIKALNA ── */
+.c-row{cursor:default;}
+.c-row .edit-trigger{cursor:pointer;}
+.c-row .edit-trigger:hover .c-racename{text-decoration:underline;text-decoration-style:dotted;}
 </style>
 </head>
 <body style="margin:0;padding:40px;background:#060606;font-family:sans-serif;">
@@ -286,6 +390,11 @@
       <button class="theme-btn ice" onclick="setTheme('ice')"><span class="theme-dot"></span>ICE</button>
       <button class="theme-btn carbon" onclick="setTheme('carbon')"><span class="theme-dot"></span>CARBON</button>
       <button class="theme-btn emerald" onclick="setTheme('emerald')"><span class="theme-dot"></span>EMERALD</button>
+      <button class="theme-btn pro" onclick="setTheme('pro')"
+      style="border-color:#555; color:#fff;">
+          <span class="theme-dot" style="background:#fff;"></span>
+          PRO
+      </button>
     </div>
   </div>
   <div style="flex:1;min-width:180px;">
@@ -328,6 +437,14 @@
       <button class="tbtn" onclick="toggleType('canc')">Anulowane</button>
     </div>
   </div>
+  <div style="flex:1;min-width:200px;">
+    <div class="plbl">Szukaj</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" class="search-input" placeholder="Tor, zwycięzca..." oninput="onSearch()">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
 </div>
 
 <div class="panel">
@@ -337,7 +454,10 @@
       <input id="aR" class="pinp" placeholder="R01" style="grid-column:1;">
       <input id="aF" class="pinp" placeholder="🏁" style="grid-column:2;">
       <input id="aN" class="pinp" placeholder="NAZWA TORU" style="grid-column:3;">
-      <input id="aD" class="pinp" placeholder="10 MAY" style="grid-column:4;">
+      <div style="grid-column:4;display:flex;gap:4px;align-items:flex-end;">
+        <input id="aD" class="pinp" placeholder="10 MAY" style="flex:1;">
+        <button class="today-btn" onclick="fillToday()" title="Wstaw dzisiejszą datę">📅</button>
+      </div>
       <input id="aT" class="pinp" placeholder="20:15" style="grid-column:5;">
       <select id="aY" class="psel" style="grid-column:6;">
         <option value="grand">GRAND PRIX</option>
@@ -367,6 +487,40 @@
   </div>
 </div>
 
+<!-- STATYSTYKI -->
+<div class="stats-panel" id="statsPanel"></div>
+
+<!-- MODAL EDYCJI -->
+<div class="edit-modal-bg" id="editModalBg" style="display:none;" onclick="closeEditModal(event)">
+  <div class="edit-modal">
+    <div class="edit-modal-title">
+      <span>✏ Edytuj Wyścig</span>
+      <button class="close-btn" onclick="closeEditModalDirect()">✕</button>
+    </div>
+    <div class="edit-grid">
+      <div class="edit-field"><label class="edit-label">Runda</label><input id="eR" class="edit-inp" placeholder="R01"></div>
+      <div class="edit-field"><label class="edit-label">Flaga</label><input id="eF" class="edit-inp" placeholder="🏁"></div>
+      <div class="edit-field full"><label class="edit-label">Nazwa Toru</label><input id="eN" class="edit-inp" placeholder="NAZWA TORU"></div>
+      <div class="edit-field"><label class="edit-label">Data</label><input id="eD" class="edit-inp" placeholder="10 MAY"></div>
+      <div class="edit-field"><label class="edit-label">Czas Lokalny</label><input id="eT" class="edit-inp" placeholder="20:15"></div>
+      <div class="edit-field"><label class="edit-label">Typ</label>
+        <select id="eY" class="edit-sel">
+          <option value="grand">GRAND PRIX</option>
+          <option value="sprint">SPRINT</option>
+          <option value="pre">PRE-SEASON</option>
+          <option value="anulowany">ANULOWANY</option>
+        </select>
+      </div>
+      <div class="edit-field"><label class="edit-label">Opis</label><input id="eDS" class="edit-inp" placeholder="Opis dodatkowy"></div>
+      <div class="edit-field full"><label class="edit-label">Zwycięzca</label><input id="eW" class="edit-inp" placeholder="Imię Nazwisko"></div>
+    </div>
+    <div class="edit-actions">
+      <button class="edit-cancel" onclick="closeEditModalDirect()">Anuluj</button>
+      <button class="edit-save" onclick="saveEdit()">💾 Zapisz Zmiany</button>
+    </div>
+  </div>
+</div>
+
 <div id="CC" class="cc t-neon">
   <div class="c-overlay" id="cOverlay"></div>
   <div class="c-hline"></div>
@@ -386,6 +540,7 @@
 const q=s=>document.querySelector(s);
 const HDRS=['RUNDA','','TOR','DATA','CZAS LOKALNY','TYP WYŚCIGU','OPIS','ZWYCIĘZCA'];
 const TCOLS={
+  pro:{gp:'#fff', sp:'#ff6b35', ca:'#444'},
   neon:{gp:'#00d4e8',sp:'#ff6b35',ca:'#444'},
   gold:{gp:'#d4af37',sp:'#c0783a',ca:'#3a2d00'},
   ice:{gp:'#1a3a6b',sp:'#c0783a',ca:'#999'},
@@ -617,22 +772,31 @@ function render(){
     const show=(race.y==='grand'&&SF.gp)||(isS&&SF.sprint)||(isPre&&SF.pre)||(isC&&SF.canc);
     if(!show)return;
     
+    // Filtr wyszukiwania
+    if(searchQ){
+      const hay=(race.n+' '+(race.w||'')+' '+race.r).toLowerCase();
+      if(!hay.includes(searchQ))return;
+    }
+    
     const cls=isS?'s-sprint':isC?'s-canc':'';
     const badgeCls=isPre?'pre':isC?'canc':'';
     const typeCls=isS?'sprint':'';
     const winCls=race.w?'':'none';
     
-    rr+=`<div class="c-row ${cls}">
+    rr+=`<div class="c-row ${cls}" data-id="${race.id}" draggable="true">
       <div class="c-cell"><span class="c-badge ${badgeCls}">${race.r}</span></div>
       <div class="c-cell c-flag">${race.f}</div>
-      <div class="c-cell c-racename">${race.n}</div>
+      <div class="c-cell edit-trigger" onclick="openEditModal(${race.id})" title="Kliknij aby edytować"><span class="c-racename">${race.n}</span></div>
       <div class="c-cell"><span class="c-datenum">${race.d.split(' ')[0]}</span><span class="c-datemon">${race.d.split(' ').slice(1).join(' ')}</span></div>
       <div class="c-cell"><span class="c-timebox">${race.t||'—'}</span></div>
       <div class="c-cell"><span class="c-typetxt ${typeCls}">${isC?'—':isS?'SPRINT':'GRAND PRIX'}</span></div>
       <div class="c-cell c-desctxt">${race.ds||''}</div>
       <div class="c-cell" style="display:flex;justify-content:space-between;align-items:center;">
         <span class="c-winner ${winCls}">${race.w||'—'}</span>
-        <button class="c-delbtn" onclick="del(${race.id})">✕</button>
+        <span style="display:flex;gap:2px;align-items:center;">
+          <span class="drag-handle" title="Przeciągnij aby zmienić kolejność">⠿</span>
+          <button class="c-delbtn" onclick="del(${race.id})">✕</button>
+        </span>
       </div>
     </div>`;
   });
@@ -642,6 +806,9 @@ function render(){
     <div class="c-legitem"><div class="c-legdot" style="background:${tc.gp}"></div>Grand Prix</div>
     <div class="c-legitem"><div class="c-legdot" style="background:${tc.sp}"></div>Sprint</div>
     <div class="c-legitem"><div class="c-legdot" style="background:${tc.ca}"></div>Anulowany</div>`;
+  
+  renderStats();
+  initDrag();
 }
 
 function del(id){
@@ -661,6 +828,136 @@ function addRace(){
 }
 
 function showXS(m){const e=q('#xs');e.textContent=m;e.style.opacity='1';setTimeout(()=>e.style.opacity='0',2500);}
+
+// ── SZUKAJ ──
+let searchQ = '';
+function onSearch(){
+  searchQ = q('#searchInput').value.trim().toLowerCase();
+  q('#searchClear').style.display = searchQ ? 'inline' : 'none';
+  render();
+}
+function clearSearch(){
+  q('#searchInput').value='';
+  searchQ='';
+  q('#searchClear').style.display='none';
+  render();
+}
+
+// ── DZIŚ ──
+function fillToday(){
+  const now=new Date();
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  q('#aD').value=`${String(now.getDate()).padStart(2,'0')} ${months[now.getMonth()]}`;
+}
+
+// ── STATYSTYKI ──
+function renderStats(){
+  const panel=q('#statsPanel');
+  const visible=races.filter(r=>r.y!=='anulowany'&&r.r!=='PRE'&&r.y!=='pre');
+  const total=visible.length;
+  const done=visible.filter(r=>r.w).length;
+  const sprints=races.filter(r=>r.y==='sprint').length;
+  const cancelled=races.filter(r=>r.y==='anulowany').length;
+  
+  // Lider (najczęstszy zwycięzca)
+  const wins={};
+  visible.filter(r=>r.w).forEach(r=>{wins[r.w]=(wins[r.w]||0)+1;});
+  const leader=Object.entries(wins).sort((a,b)=>b[1]-a[1])[0];
+  
+  const acc=({pro:'#fff',neon:'#00d4e8',gold:'#d4af37',ice:'#1a3a6b',carbon:'#e8000d',emerald:'#00c850'})[T]||'#00d4e8';
+  
+  panel.innerHTML=`
+    <div class="stat-card">
+      <div class="stat-val" style="color:${acc}">${total}</div>
+      <div class="stat-lbl">Wyścigów w sezonie</div>
+      <div class="stat-sub">${done} zakończonych</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:${acc}">${sprints}</div>
+      <div class="stat-lbl">Wyścigi Sprint</div>
+      <div class="stat-sub">${cancelled} anulowanych</div>
+    </div>
+    <div class="stat-card" style="flex:2;">
+      <div class="stat-val" style="color:${acc};font-size:18px;letter-spacing:1px;">${leader?leader[0]:'—'}</div>
+      <div class="stat-lbl">Lider zwycięstw</div>
+      <div class="stat-sub">${leader?leader[1]+' wygranych':''}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:${acc}">${done>0?Math.round(done/total*100):0}%</div>
+      <div class="stat-lbl">Ukończenie sezonu</div>
+      <div class="stat-sub">${total-done} pozostałych</div>
+    </div>`;
+}
+
+// ── MODAL EDYCJI ──
+let editId=null;
+function openEditModal(id){
+  const race=races.find(r=>r.id===id);
+  if(!race)return;
+  editId=id;
+  q('#eR').value=race.r||'';
+  q('#eF').value=race.f||'';
+  q('#eN').value=race.n||'';
+  q('#eD').value=race.d||'';
+  q('#eT').value=race.t||'';
+  q('#eY').value=race.y||'grand';
+  q('#eDS').value=race.ds||'';
+  q('#eW').value=race.w||'';
+  q('#editModalBg').style.display='flex';
+}
+function closeEditModal(e){if(e.target===q('#editModalBg'))closeEditModalDirect();}
+function closeEditModalDirect(){q('#editModalBg').style.display='none';editId=null;}
+function saveEdit(){
+  if(editId===null)return;
+  const idx=races.findIndex(r=>r.id===editId);
+  if(idx<0)return;
+  races[idx]={...races[idx],
+    r:q('#eR').value.trim().toUpperCase(),
+    f:q('#eF').value.trim()||'🏁',
+    n:q('#eN').value.trim().toUpperCase(),
+    d:q('#aD')?q('#eD').value.trim().toUpperCase():races[idx].d,
+    t:q('#eT').value.trim(),
+    y:q('#eY').value,
+    ds:q('#eDS').value.trim(),
+    w:q('#eW').value.trim().toUpperCase()
+  };
+  // fix d from eD
+  races[idx].d=q('#eD').value.trim().toUpperCase();
+  closeEditModalDirect();
+  saveAndRender();
+}
+
+// ── DRAG & DROP ──
+let dragSrcId=null;
+function initDrag(){
+  document.querySelectorAll('.c-row[data-id]').forEach(row=>{
+    row.addEventListener('dragstart',e=>{
+      dragSrcId=+row.dataset.id;
+      row.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';
+    });
+    row.addEventListener('dragend',()=>{
+      document.querySelectorAll('.c-row').forEach(r=>r.classList.remove('dragging','drag-over'));
+    });
+    row.addEventListener('dragover',e=>{
+      e.preventDefault();
+      document.querySelectorAll('.c-row').forEach(r=>r.classList.remove('drag-over'));
+      row.classList.add('drag-over');
+      e.dataTransfer.dropEffect='move';
+    });
+    row.addEventListener('drop',e=>{
+      e.preventDefault();
+      const targetId=+row.dataset.id;
+      if(dragSrcId===null||dragSrcId===targetId)return;
+      const si=races.findIndex(r=>r.id===dragSrcId);
+      const ti=races.findIndex(r=>r.id===targetId);
+      const [moved]=races.splice(si,1);
+      races.splice(ti,0,moved);
+      dragSrcId=null;
+      saveAndRender();
+    });
+  });
+}
 
 function xPNG(){
   const scale=+q('#xScale').value;
@@ -684,9 +981,9 @@ function xSVG(){
   const RH=tableStyle==='compact'?40:52, hH=130, fH=40;
   const H=hH+races.length*(RH+4)+fH+20;
   const tc=TCOLS[T];
-  const BG={neon:'#0b0d12',gold:'#080600',ice:'#f2f5f9',carbon:'#111',emerald:'#030a05'};
-  const ACC={neon:'#00d4e8',gold:'#d4af37',ice:'#1a3a6b',carbon:'#e8000d',emerald:'#00c850'};
-  const TX={neon:'#e8edf5',gold:'#e8d080',ice:'#0d1b3e',carbon:'#eeeeee',emerald:'#b7e4c7'};
+  const BG={pro:'#060606',neon:'#0b0d12',gold:'#080600',ice:'#f2f5f9',carbon:'#111',emerald:'#030a05'};
+  const ACC={pro:'#ffffff',neon:'#00d4e8',gold:'#d4af37',ice:'#1a3a6b',carbon:'#e8000d',emerald:'#00c850'};
+  const TX={pro:'#ffffff',neon:'#e8edf5',gold:'#e8d080',ice:'#0d1b3e',carbon:'#eeeeee',emerald:'#b7e4c7'};
   const bg= (bgMode==='solid') ? bgColorValue : BG[T], acc=ACC[T], tx=TX[T];
   const isLight=T==='ice';
 
