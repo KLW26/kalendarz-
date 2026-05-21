@@ -70,12 +70,13 @@
 /* ══════════════════════════════
    CANVAS — wspólny layout
    ══════════════════════════════ */
-.cc{position:relative;overflow:hidden;width:100%;}
+.cc{position:relative;overflow:hidden;width:100%;background-size:cover;background-position:center;}
+.c-overlay{position:absolute;inset:0;background:transparent;pointer-events:none;transition:background 0.2s;}
 
-.c-hline{height:3px;width:100%;}
-.c-hline2{height:2px;width:100%;margin-top:2px;}
+.c-hline{height:3px;width:100%;position:relative;z-index:2;}
+.c-hline2{height:2px;width:100%;margin-top:2px;position:relative;z-index:2;}
 
-.c-titleblock{text-align:center;position:relative;padding:16px 20px 10px;}
+.c-titleblock{text-align:center;position:relative;padding:16px 20px 10px;z-index:2;}
 .c-titleblock::before,.c-titleblock::after{
   content:'';position:absolute;top:50%;transform:translateY(-50%);
   width:18%;height:2px;
@@ -86,10 +87,10 @@
 .c-main{font-size:52px;font-weight:900;letter-spacing:4px;text-transform:uppercase;line-height:1;}
 .c-sub{font-size:14px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;margin-top:4px;}
 
-.c-hdrow{display:grid;grid-template-columns:96px 52px 1fr 110px 120px 130px 160px 1fr;padding:0 14px;margin:10px 0 4px;}
+.c-hdrow{display:grid;grid-template-columns:96px 52px 1fr 110px 120px 130px 160px 1fr;padding:0 14px;margin:10px 0 4px;position:relative;z-index:2;}
 .c-hdcell{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;}
 
-.c-rows{padding:0 14px;display:flex;flex-direction:column;gap:4px;}
+.c-rows{padding:0 14px;display:flex;flex-direction:column;gap:4px;position:relative;z-index:2;}
 .c-row{display:grid;grid-template-columns:96px 52px 1fr 110px 120px 130px 160px 1fr;align-items:center;min-height:52px;border:1px solid transparent;transition:all .14s;}
 
 .c-cell{padding:5px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;}
@@ -99,7 +100,7 @@
 .c-racename{font-size:15px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;}
 .c-datenum{font-size:18px;font-weight:900;letter-spacing:.02em;}
 .c-datemon{font-size:13px;font-weight:700;letter-spacing:.1em;opacity:.7;margin-left:4px;}
-.c-timebox{display:inline-block;padding:5px 14px;font-size:17px;font-weight:900;letter-spacing:.06em;border:2px solid;}
+.c-timebox{display:inline-block;padding:5px 14px;font-size:17px;font-weight:900;letter-spacing:.06em;border:2px solid;border-radius:4px;}
 .c-typetxt{font-size:13px;font-weight:700;letter-spacing:.06em;}
 .c-desctxt{font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.7;}
 .c-winner{font-size:13px;font-weight:700;letter-spacing:.05em;}
@@ -107,14 +108,22 @@
 .c-delbtn{background:none;border:none;cursor:pointer;padding:3px 5px;font-size:13px;opacity:.25;transition:opacity .12s;}
 .c-delbtn:hover{opacity:.8;}
 
-.c-foot{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px 6px;margin-top:4px;}
+.c-foot{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px 6px;margin-top:4px;position:relative;z-index:2;}
 .c-legitem{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
 .c-legdot{width:12px;height:12px;border-radius:2px;}
 
+/* ── STYLE WYGLĄDU TABEL ── */
+.cc.style-minimal .c-row {background:transparent !important;border-left:none !important;border-right:none !important;border-top:none !important;border-bottom:1px solid rgba(255,255,255,0.08) !important;border-radius:0 !important;}
+.cc.style-minimal.t-ice .c-row {border-bottom:1px solid rgba(0,0,0,0.08) !important;}
+.cc.style-compact .c-row {min-height:38px !important;gap:2px;}
+.cc.style-compact .c-cell {padding:2px 8px !important;}
+.cc.style-compact .c-badge {padding:2px 6px !important;font-size:11px !important;min-width:55px !important;}
+.cc.style-compact .c-timebox {padding:2px 8px !important;font-size:14px !important;}
+.cc.style-compact .c-racename {font-size:13px !important;}
+.cc.style-compact .c-datenum {font-size:15px !important;}
+
 /* ══ MOTYW: neon ══ */
 .t-neon{background:#0b0d12;}
-.t-neon::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(-55deg,transparent,transparent 16px,rgba(255,255,255,.014) 16px,rgba(255,255,255,.014) 18px);}
 .t-neon .c-hline{background:linear-gradient(90deg,transparent,#00d4e8 20%,#00d4e8 80%,transparent);}
 .t-neon .c-hline2{background:linear-gradient(90deg,transparent,rgba(0,212,232,.3) 30%,rgba(0,212,232,.3) 70%,transparent);}
 .t-neon .c-titleblock::before,.t-neon .c-titleblock::after{background:linear-gradient(90deg,transparent,#00d4e8);}
@@ -122,11 +131,11 @@
 .t-neon .c-main{color:#fff;font-family:'Barlow Condensed',sans-serif;-webkit-text-stroke:1px rgba(255,255,255,.1);}
 .t-neon .c-sub{color:#00d4e8;font-family:'Barlow Condensed',sans-serif;font-style:italic;}
 .t-neon .c-hdcell{color:#3a4a5a;}
-.t-neon .c-row{background:#111520;border-color:#1a1f2e;}
+.t-neon .c-row{background:#111520;border-color:#1a1f2e;border-radius:4px;}
 .t-neon .c-row:hover{background:#141a28;border-color:#00d4e8;}
 .t-neon .c-row.s-sprint{border-color:#ff6b35;}
 .t-neon .c-row.s-canc{opacity:.4;}
-.t-neon .c-badge{background:#0b1a28;border-color:#00d4e8;color:#00d4e8;}
+.t-neon .c-badge{background:#0b1a28;border-color:#00d4e8;color:#00d4e8;border-radius:4px;}
 .t-neon .c-badge.pre{border-color:#9b59b6;color:#9b59b6;}
 .t-neon .c-badge.canc{border-color:#333;color:#555;}
 .t-neon .c-racename{color:#e8edf5;}
@@ -138,14 +147,11 @@
 .t-neon .c-desctxt{color:#5a6a7a;}
 .t-neon .c-winner{color:#c8d8e8;}
 .t-neon .c-delbtn{color:#00d4e8;}
-.t-neon .c-hdcell{color:#2a3a4a;}
 .t-neon .c-foot{border-top:1px solid #1a1f2e;}
 .t-neon .c-legitem{color:#2a3a4a;}
 
 /* ══ MOTYW: gold ══ */
 .t-gold{background:#080600;}
-.t-gold::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(-55deg,transparent,transparent 20px,rgba(212,175,55,.018) 20px,rgba(212,175,55,.018) 22px);}
 .t-gold .c-hline{background:linear-gradient(90deg,transparent,#d4af37 20%,#f5e17a 50%,#d4af37 80%,transparent);}
 .t-gold .c-hline2{background:linear-gradient(90deg,transparent,rgba(212,175,55,.25) 30%,rgba(212,175,55,.25) 70%,transparent);}
 .t-gold .c-titleblock::before,.t-gold .c-titleblock::after{background:linear-gradient(90deg,transparent,#d4af37);}
@@ -169,14 +175,11 @@
 .t-gold .c-desctxt{color:#3a2d00;}
 .t-gold .c-winner{color:#d4af37;}
 .t-gold .c-delbtn{color:#d4af37;}
-.t-gold .c-hdcell{color:#3a2d00;}
 .t-gold .c-foot{border-top:1px solid #1e1600;}
 .t-gold .c-legitem{color:#3a2d00;}
 
 /* ══ MOTYW: ice ══ */
 .t-ice{background:#f2f5f9;}
-.t-ice::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(118deg,transparent,transparent 14px,rgba(26,58,107,.02) 14px,rgba(26,58,107,.02) 16px);}
 .t-ice .c-hline{background:linear-gradient(90deg,transparent,#1a3a6b 20%,#1a3a6b 80%,transparent);}
 .t-ice .c-hline2{background:linear-gradient(90deg,transparent,rgba(26,58,107,.25) 30%,rgba(26,58,107,.25) 70%,transparent);}
 .t-ice .c-titleblock::before,.t-ice .c-titleblock::after{background:linear-gradient(90deg,transparent,#1a3a6b);}
@@ -200,15 +203,11 @@
 .t-ice .c-desctxt{color:#8090a8;}
 .t-ice .c-winner{color:#1a3a6b;}
 .t-ice .c-delbtn{color:#1a3a6b;}
-.t-ice .c-hdcell{color:#9aaac0;}
 .t-ice .c-foot{border-top:1px solid #d8dee8;}
 .t-ice .c-legitem{color:#9aaac0;}
 
 /* ══ MOTYW: carbon ══ */
 .t-carbon{background:#111;}
-.t-carbon::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.01) 2px,rgba(255,255,255,.01) 4px),
-             repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(255,255,255,.01) 2px,rgba(255,255,255,.01) 4px);}
 .t-carbon .c-hline{background:linear-gradient(90deg,transparent,#e8000d 20%,#e8000d 80%,transparent);}
 .t-carbon .c-hline2{background:linear-gradient(90deg,transparent,rgba(232,0,13,.3) 30%,rgba(232,0,13,.3) 70%,transparent);}
 .t-carbon .c-titleblock::before,.t-carbon .c-titleblock::after{background:linear-gradient(90deg,transparent,#e8000d);}
@@ -232,14 +231,11 @@
 .t-carbon .c-desctxt{color:#666;}
 .t-carbon .c-winner{color:#ddd;}
 .t-carbon .c-delbtn{color:#e8000d;}
-.t-carbon .c-hdcell{color:#444;}
 .t-carbon .c-foot{border-top:1px solid #222;}
 .t-carbon .c-legitem{color:#444;}
 
 /* ══ MOTYW: emerald ══ */
 .t-emerald{background:#030a05;}
-.t-emerald::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(0,200,80,.015) 18px,rgba(0,200,80,.015) 20px);}
 .t-emerald .c-hline{background:linear-gradient(90deg,transparent,#00c850 20%,#00c850 80%,transparent);}
 .t-emerald .c-hline2{background:linear-gradient(90deg,transparent,rgba(0,200,80,.25) 30%,rgba(0,200,80,.25) 70%,transparent);}
 .t-emerald .c-titleblock::before,.t-emerald .c-titleblock::after{background:linear-gradient(90deg,transparent,#00c850);}
@@ -263,7 +259,6 @@
 .t-emerald .c-desctxt{color:#2a4a3a;}
 .t-emerald .c-winner{color:#00c850;}
 .t-emerald .c-delbtn{color:#00c850;}
-.t-emerald .c-hdcell{color:#1a3a20;}
 .t-emerald .c-foot{border-top:1px solid #0a1a0f;}
 .t-emerald .c-legitem{color:#1a3a20;}
 </style>
@@ -271,76 +266,61 @@
 <body style="margin:0;padding:40px;background:#060606;font-family:sans-serif;">
 <div class="ui" style="max-width:1100px;margin:0 auto;">
 
-<!-- Panel Tytułu -->
 <div class="panel">
   <div style="flex:1;min-width:160px;">
     <div class="plbl">Tytuł</div>
-    <input id="pTitle" class="pinp" value="SEZON 2" style="width:100%;">
+    <input id="pTitle" class="pinp" value="SEZON 2" style="width:100%;" oninput="render()">
   </div>
   <div style="flex:1;min-width:160px;">
     <div class="plbl">Podtytuł</div>
-    <input id="pSub" class="pinp" value="2025/26" style="width:100%;">
+    <input id="pSub" class="pinp" value="KALENDARZ" style="width:100%;" oninput="render()">
   </div>
 </div>
 
-<!-- Panel Motywów -->
 <div class="panel">
-  <div style="flex:1;min-width:200px;">
+  <div style="flex:2;min-width:200px;">
     <div class="plbl">Wybierz Motyw</div>
     <div class="theme-btns">
-      <button class="theme-btn neon active" onclick="setTheme('neon')">
-        <span class="theme-dot"></span>NEON
-      </button>
-      <button class="theme-btn gold" onclick="setTheme('gold')">
-        <span class="theme-dot"></span>GOLD
-      </button>
-      <button class="theme-btn ice" onclick="setTheme('ice')">
-        <span class="theme-dot"></span>ICE
-      </button>
-      <button class="theme-btn carbon" onclick="setTheme('carbon')">
-        <span class="theme-dot"></span>CARBON
-      </button>
-      <button class="theme-btn emerald" onclick="setTheme('emerald')">
-        <span class="theme-dot"></span>EMERALD
-      </button>
+      <button class="theme-btn neon active" onclick="setTheme('neon')"><span class="theme-dot"></span>NEON</button>
+      <button class="theme-btn gold" onclick="setTheme('gold')"><span class="theme-dot"></span>GOLD</button>
+      <button class="theme-btn ice" onclick="setTheme('ice')"><span class="theme-dot"></span>ICE</button>
+      <button class="theme-btn carbon" onclick="setTheme('carbon')"><span class="theme-dot"></span>CARBON</button>
+      <button class="theme-btn emerald" onclick="setTheme('emerald')"><span class="theme-dot"></span>EMERALD</button>
     </div>
+  </div>
+  <div style="flex:1;min-width:180px;">
+    <div class="plbl">Styl Wyglądu Tabeli</div>
+    <select id="pTableStyle" class="psel" style="width:100%;" onchange="updateTableStyle()">
+      <option value="default">Domyślny (Ramki i tła)</option>
+      <option value="minimal">Minimalistyczny (Linie na dole)</option>
+      <option value="compact">Kompaktowy (Ciasny/Mniejszy)</option>
+    </select>
   </div>
 </div>
 
-<!-- Panel Tła -->
 <div class="panel">
   <div style="flex:1;width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
     <div style="flex:1;min-width:300px;">
-      <div class="plbl">Tło</div>
+      <div class="plbl">Zarządzanie Tłem</div>
       <div class="bg-btns">
-        <button class="bg-btn active" onclick="setBgMode('default')" title="Domyślne tło motywu">
-          <span style="font-size:16px;">🎨</span>
-        </button>
-        <button class="bg-btn" onclick="setBgMode('solid')" title="Jednolity kolor">
-          <div class="bg-preview" style="background:#0a0a0a;"></div>
-        </button>
-        <button class="bg-btn" onclick="setBgMode('gradient')" title="Gradient">
-          <div class="bg-preview" style="background:linear-gradient(135deg,#1a1a2e,#0a0a0a);"></div>
-        </button>
-        <button class="bg-btn bg-upload-btn" onclick="q('#bgImageInput').click()" title="Wgraj obraz">
-          <span style="font-size:14px;">📁</span> OBRAZ
-          <input type="file" id="bgImageInput" accept="image/*" onchange="loadBgImage(event)">
-        </button>
-        <input type="color" id="bgColor" class="pinp" value="#0a0a0a" style="width:60px;height:32px;padding:2px;" onchange="updateBgColor()">
+        <button id="bgBtnDefault" class="bg-btn active" onclick="setBgMode('default')" title="Domyślne tło motywu">🎨 DOMYŚLNE</button>
+        <button id="bgBtnSolid" class="bg-btn" onclick="setBgMode('solid')" title="Jednolity kolor">🎨 KOLOR</button>
+        <button id="bgBtnUpload" class="bg-btn bg-upload-btn" onclick="q('#bgImageInput').click()" title="Wgraj własny obraz">📁 WGRAJ OBRAZ</button>
+        <input type="file" id="bgImageInput" accept="image/*" onchange="loadBgImage(event)">
+        <input type="color" id="bgColor" class="pinp" value="#0a0a0a" style="width:60px;height:32px;padding:2px;display:none;" onchange="updateBgColor()">
       </div>
     </div>
     <div class="bg-slider-row">
-      <div class="plbl" style="margin-bottom:0;white-space:nowrap;">Przezroczystość:</div>
-      <input type="range" id="bgOpacity" class="bg-slider" min="0" max="100" value="100" oninput="updateBgOpacity()">
-      <span class="bg-val" id="bgOpacityVal">100%</span>
+      <div class="plbl" style="margin-bottom:0;white-space:nowrap;">Przezroczystość Nakładki:</div>
+      <input type="range" id="bgOpacity" class="bg-slider" min="0" max="100" value="0" oninput="updateBgOpacity()">
+      <span class="bg-val" id="bgOpacityVal">0%</span>
     </div>
   </div>
 </div>
 
-<!-- Panel Filtrowania -->
 <div class="panel">
   <div style="flex:1;min-width:180px;">
-    <div class="plbl">Filtry</div>
+    <div class="plbl">Filtry widoczności</div>
     <div class="tbtns">
       <button class="tbtn on" onclick="toggleType('gp')">Grand Prix</button>
       <button class="tbtn on" onclick="toggleType('sprint')">Sprint</button>
@@ -350,7 +330,6 @@
   </div>
 </div>
 
-<!-- Panel Dodawania Wyscigu -->
 <div class="panel">
   <div style="flex:1;width:100%;">
     <div class="plbl">Dodaj Wyścig</div>
@@ -372,7 +351,6 @@
   </div>
 </div>
 
-<!-- Panel Eksportu -->
 <div class="panel">
   <div class="xrow" style="flex:1;">
     <div class="plbl" style="margin-bottom:0;">Eksport:</div>
@@ -389,8 +367,8 @@
   </div>
 </div>
 
-<!-- Canvas Kalendarz -->
 <div id="CC" class="cc t-neon">
+  <div class="c-overlay" id="cOverlay"></div>
   <div class="c-hline"></div>
   <div class="c-hline2"></div>
   <div class="c-titleblock">
@@ -406,7 +384,7 @@
 
 <script>
 const q=s=>document.querySelector(s);
-const HDRS=['ROUND','','RACE & FLAG','DATE','TIME','TYPE','POLE','WINNER'];
+const HDRS=['RUNDA','','TOR','DATA','CZAS LOKALNY','TYP WYŚCIGU','OPIS','ZWYCIĘZCA'];
 const TCOLS={
   neon:{gp:'#00d4e8',sp:'#ff6b35',ca:'#444'},
   gold:{gp:'#d4af37',sp:'#c0783a',ca:'#3a2d00'},
@@ -416,21 +394,24 @@ const TCOLS={
 };
 
 let T='neon';
-let nid=13;
+let tableStyle='default';
+let bgMode='default'; 
+let uploadedBgData = ""; 
+let nid=14;
 let races=[
-  {id:1,r:'PRE',f:'🇶🇦',n:'LOSAIL CIRCUIT',d:'02 MAR',t:'20:15',y:'pre',ds:'POLE: K. KLONOWSKI',w:'JULIAN JACKOWSKI'},
-  {id:2,r:'R01',f:'🇸🇬',n:'SINGAPORE STREET',d:'09 MAR',t:'21:15',y:'grand',ds:'POLE: K. KLONOWSKI',w:'JAN CISZYŃSKI'},
-  {id:3,r:'R02',f:'🇧🇭',n:'BAHRAIN',d:'16 MAR',t:'—',y:'anulowany',ds:'ANULOWANY !!',w:''},
-  {id:4,r:'R03',f:'🇳🇱',n:'ZANDVOORT',d:'23 MAR',t:'18:00',y:'sprint',ds:'POLE: S. KLONOWSKI',w:'HUBERT DUNIKOWSKI'},
-  {id:5,r:'R04',f:'🇲🇽',n:'MEXICO',d:'30 MAR',t:'21:15',y:'grand',ds:'POLE: K. KLONOWSKI',w:'DOMINIK RODZIK'},
+  {id:1,r:'PRE',f:'🇶🇦',n:'LOSAIL',d:'02 MAR',t:'20:15',y:'pre',ds:'PRE-SEASON RACE',w:'JULIAN JACKOWSKI'},
+  {id:2,r:'R01',f:'🇸🇬',n:'SINGAPORE',d:'09 MAR',t:'21:15',y:'grand',ds:'',w:'JAN CISZYŃSKI'},
+  {id:3,r:'R02',f:'🇧 Bahrain',f:'🇧🇭',n:'BAHRAIN',d:'16 MAR',t:'21:15',y:'anulowany',ds:'ANULOWANY!!',w:''},
+  {id:4,r:'R03',f:'🇳🇱',n:'ZANDVOORT',d:'23 MAR',t:'18:00',y:'sprint',ds:'S: K. KLONOWSKI',w:'HUBERT DUNIKOWSKI'},
+  {id:5,r:'R04',f:'🇲🇽',n:'MEXICO',d:'30 MAR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
   {id:6,r:'R05',f:'🇲🇨',n:'MONACO',d:'06 APR',t:'18:00',y:'grand',ds:'',w:'MATEUSZ GIEREK'},
-  {id:7,r:'R06',f:'🇧🇪',n:'SPA-FRANCORCHAMPS',d:'13 APR',t:'21:15',y:'sprint',ds:'POLE: D. RODZIK',w:'DOMINIK RODZIK'},
-  {id:8,r:'R07',f:'🇧🇷',n:'INTERLAGOS CIRCUIT',d:'20 APR',t:'18:00',y:'grand',ds:'POLE: K. KLONOWSKI',w:'DOMINIK RODZIK'},
-  {id:9,r:'R08',f:'🇺🇸',n:'MIAMI CIRCUIT',d:'27 MAY',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
-  {id:10,r:'R09',f:'🇸🇦',n:'JEDDAH CIRCUIT',d:'04 MAY',t:'21:15',y:'sprint',ds:'POLE: D. RODZIK',w:'DOMINIK RODZIK'},
-  {id:11,r:'R10',f:'🇭🇺',n:'HUNGARORING',d:'11 MAY',t:'21:15',y:'grand',ds:'SPRINT WEEKEND',w:'JANEK BURZYKOHSKI'},
-  {id:12,r:'R11',f:'🇪🇸',n:'BARCELONA CIRCUIT',d:'18 MAY',t:'21:15',y:'grand',ds:'SPRINT WEEKEND',w:'DOMINIK RODZIK'},
-  {id:13,r:'R12',f:'🇦🇺',n:'MELBOURNE CIRCUIT',d:'25 MAY',t:'18:30',y:'grand',ds:'00:00:01:56:7',w:'DO USTALENIA'}
+  {id:7,r:'R06',f:'🇧🇪',n:'SPA-FRANCORCHAMPS',d:'13 APR',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
+  {id:8,r:'R07',f:'🇧🇷',n:'INTERLAGOS',d:'20 APR',t:'18:00',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+  {id:9,r:'R08',f:'🇺🇸',n:'MIAMI',d:'27 APR',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+  {id:10,r:'R09',f:'🇸🇦',n:'JEDDAH',d:'04 MAY',t:'21:15',y:'sprint',ds:'S: D. RODZIK',w:'DOMINIK RODZIK'},
+  {id:11,r:'R10',f:'🇭🇺',n:'HUNGARORING',d:'11 MAY',t:'21:15',y:'grand',ds:'',w:'JANEK BURZYKOWSKI'},
+  {id:12,r:'R11',f:'🇪🇸',n:'BARCELONA',d:'18 MAY',t:'21:15',y:'grand',ds:'',w:'DOMINIK RODZIK'},
+  {id:13,r:'R12',f:'🇦🇺',n:'MELBOURNE',d:'25 MAY',t:'18:30',y:'grand',ds:'',w:''}
 ];
 
 const SF={gp:1,sprint:1,pre:0,canc:0};
@@ -439,7 +420,63 @@ function setTheme(theme){
   T=theme;
   document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
   document.querySelector(`.theme-btn.${theme}`).classList.add('active');
+  applyBgSettings();
   render();
+}
+
+function updateTableStyle(){
+  tableStyle = q('#pTableStyle').value;
+  render();
+}
+
+function setBgMode(mode){
+  bgMode = mode;
+  document.querySelectorAll('.bg-btn').forEach(b=>b.classList.remove('active'));
+  q('#bgColor').style.display = (mode === 'solid') ? 'block' : 'none';
+  
+  if(mode === 'default') q('#bgBtnDefault').classList.add('active');
+  if(mode === 'solid') q('#bgBtnSolid').classList.add('active');
+  if(mode === 'upload' && uploadedBgData) q('#bgBtnUpload').classList.add('active');
+  
+  applyBgSettings();
+}
+
+function loadBgImage(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(event){
+    uploadedBgData = event.target.result;
+    bgMode = 'upload';
+    document.querySelectorAll('.bg-btn').forEach(b=>b.classList.remove('active'));
+    q('#bgBtnUpload').classList.add('active');
+    applyBgSettings();
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateBgColor(){
+  if(bgMode === 'solid') applyBgSettings();
+}
+
+function updateBgOpacity(){
+  const val = q('#bgOpacity').value;
+  q('#bgOpacityVal').textContent = val + '%';
+  const color = (T === 'ice') ? '255,255,255' : '0,0,0';
+  q('#cOverlay').style.background = `rgba(${color}, ${val / 100})`;
+}
+
+function applyBgSettings(){
+  const cc = q('#CC');
+  if(bgMode === 'default'){
+    cc.style.backgroundImage = 'none';
+    cc.style.backgroundColor = '';
+  } else if(bgMode === 'solid'){
+    cc.style.backgroundImage = 'none';
+    cc.style.backgroundColor = q('#bgColor').value;
+  } else if(bgMode === 'upload' && uploadedBgData){
+    cc.style.backgroundImage = `url(${uploadedBgData})`;
+  }
 }
 
 function toggleType(t){
@@ -456,11 +493,11 @@ function toggleType(t){
 
 function render(){
   const cc=q('#CC');
-  cc.className=`cc t-${T}`;
+  cc.className=`cc t-${T} style-${tableStyle}`;
   const tc=TCOLS[T];
   
   q('.c-main').textContent=q('#pTitle').value||'SEZON 2';
-  q('.c-sub').textContent=q('#pSub').value||'2025/26';
+  q('.c-sub').textContent=q('#pSub').value||'KALENDARZ';
   
   let hh='';
   HDRS.forEach(h=>hh+=`<div class="c-hdcell">${h}</div>`);
@@ -533,17 +570,25 @@ function xSVG(){
   const sub=q('#pSub').value.trim();
   const cols=[96,52,220,110,120,130,160,200];
   const W=cols.reduce((a,b)=>a+b,0)+28;
-  const RH=52, hH=130, fH=40;
+  const RH=tableStyle==='compact'?40:52, hH=130, fH=40;
   const H=hH+races.length*(RH+4)+fH+20;
   const tc=TCOLS[T];
   const BG={neon:'#0b0d12',gold:'#080600',ice:'#f2f5f9',carbon:'#111',emerald:'#030a05'};
   const ACC={neon:'#00d4e8',gold:'#d4af37',ice:'#1a3a6b',carbon:'#e8000d',emerald:'#00c850'};
   const TX={neon:'#e8edf5',gold:'#e8d080',ice:'#0d1b3e',carbon:'#eeeeee',emerald:'#b7e4c7'};
-  const bg=BG[T],acc=ACC[T],tx=TX[T];
+  const bg= (bgMode==='solid') ? q('#bgColor').value : BG[T], acc=ACC[T], tx=TX[T];
   const isLight=T==='ice';
 
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
   s+=`<rect width="${W}" height="${H}" fill="${bg}"/>`;
+  
+  if(bgMode==='upload' && uploadedBgData) {
+    s+=`<image href="${uploadedBgData}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" />`;
+    const ovColor = isLight ? '255,255,255' : '0,0,0';
+    const ovOp = q('#bgOpacity').value / 100;
+    if(ovOp > 0) s+=`<rect width="${W}" height="${H}" fill="rgba(${ovColor},${ovOp})"/>`;
+  }
+
   s+=`<rect width="${W}" height="3" fill="${acc}"/>`;
   s+=`<rect y="5" width="${W}" height="2" fill="${acc}" opacity=".3"/>`;
   const tf=T==='gold'?'Georgia':T==='emerald'?'Georgia':'Arial';
@@ -555,45 +600,66 @@ function xSVG(){
 
   let cx=14;
   HDRS.forEach((h,i)=>{
-    if(h) s+=`<text x="${cx+4}" y="${hH-8}" fill="${isLight?'#9aaac0':'#333'}" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1">${h}</text>`;
+    if(h) s+=`<text x="${cx+4}" y="${hH-8}" fill="${isLight?'#9aaac0':'#555'}" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1">${h}</text>`;
     cx+=cols[i];
   });
+  
   races.forEach((race,ri)=>{
     const y=hH+ri*(RH+4);
     const isC=race.y==='anulowany', isS=race.y==='sprint', isPre=race.r==='PRE';
     const rowAcc=isC?tc.ca:isS?tc.sp:tc.gp;
-    const rowBg=isLight?'rgba(255,255,255,0.9)':'rgba(255,255,255,0.04)';
-    s+=`<rect x="14" y="${y}" width="${W-28}" height="${RH}" fill="${rowBg}" rx="0"/>`;
-    s+=`<rect x="14" y="${y}" width="3" height="${RH}" fill="${rowAcc}"/>`;
+    
+    if(tableStyle !== 'minimal') {
+      const rowBg=isLight?'rgba(255,255,255,0.85)':'rgba(255,255,255,0.04)';
+      s+=`<rect x="14" y="${y}" width="${W-28}" height="${RH}" fill="${rowBg}" rx="${tableStyle==='compact'?2:4}"/>`;
+      s+=`<rect x="14" y="${y}" width="3" height="${RH}" fill="${rowAcc}"/>`;
+    } else {
+      s+=`<line x1="14" y1="${y+RH}" x2="${W-14}" y2="${y+RH}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`;
+    }
+    
     cx=14;
     const bc=isPre?'#9b59b6':isC?'#333':acc;
     const btx=isLight&&!isPre&&!isC?'#fff':(bc==='#00d4e8'||bc==='#00c850'||bc==='#d4af37')?'#000':'#fff';
-    s+=`<rect x="${cx+5}" y="${y+12}" width="74" height="28" fill="${bc}" rx="0"/>`;
-    s+=`<text x="${cx+42}" y="${y+31}" fill="${btx}" font-family="Arial" font-size="13" font-weight="900" text-anchor="middle" letter-spacing="1">${race.r}</text>`;
+    
+    const bH = tableStyle==='compact'?20:28;
+    const bY = tableStyle==='compact'?10:12;
+    s+=`<rect x="${cx+5}" y="${y+bY}" width="74" height="${bH}" fill="${bc}" rx="4"/>`;
+    s+=`<text x="${cx+42}" y="${y+(tableStyle==='compact'?24:31)}" fill="${btx}" font-family="Arial" font-size="${tableStyle==='compact'?11:13}" font-weight="900" text-anchor="middle" letter-spacing="1">${race.r}</text>`;
+    
     cx+=cols[0];
-    s+=`<text x="${cx+26}" y="${y+34}" font-size="22" text-anchor="middle">${race.f}</text>`;
+    s+=`<text x="${cx+26}" y="${y+(tableStyle==='compact'?28:34)}" font-size="${tableStyle==='compact'?18:22}" text-anchor="middle">${race.f}</text>`;
+    
     cx+=cols[1];
-    s+=`<text x="${cx+4}" y="${y+32}" fill="${tx}" font-family="Arial" font-size="14" font-weight="800" letter-spacing="2">${race.n}</text>`;
+    s+=`<text x="${cx+4}" y="${y+(tableStyle==='compact'?26:32)}" fill="${tx}" font-family="Arial" font-size="${tableStyle==='compact'?13:14}" font-weight="800" letter-spacing="2">${race.n}</text>`;
+    
     cx+=cols[2];
     const [dd,...rm]=race.d.split(' ');
-    s+=`<text x="${cx+4}" y="${y+32}" fill="${tx}" font-family="Arial" font-size="17" font-weight="900">${dd}</text>`;
-    s+=`<text x="${cx+32}" y="${y+32}" fill="${tx}" font-family="Arial" font-size="12" font-weight="700" opacity=".7">${rm.join(' ')}</text>`;
+    s+=`<text x="${cx+4}" y="${y+(tableStyle==='compact'?26:32)}" fill="${tx}" font-family="Arial" font-size="${tableStyle==='compact'?15:17}" font-weight="900">${dd}</text>`;
+    s+=`<text x="${cx+28}" y="${y+(tableStyle==='compact'?26:32)}" fill="${tx}" font-family="Arial" font-size="${tableStyle==='compact'?11:12}" font-weight="700" opacity=".7">${rm.join(' ')}</text>`;
+    
     cx+=cols[3];
-    s+=`<rect x="${cx+2}" y="${y+11}" width="90" height="30" fill="${isLight?acc:'rgba(0,0,0,.3)'}" stroke="${acc}" stroke-width="2" rx="0"/>`;
-    s+=`<text x="${cx+47}" y="${y+31}" fill="${isLight?'#fff':acc}" font-family="Arial" font-size="15" font-weight="900" text-anchor="middle">${race.t||'—'}</text>`;
+    const tW = tableStyle==='compact'?76:90;
+    const tH = tableStyle==='compact'?24:30;
+    const tY = tableStyle==='compact'?8:11;
+    s+=`<rect x="${cx+2}" y="${y+tY}" width="${tW}" height="${tH}" fill="${isLight?acc:'rgba(0,0,0,.3)'}" stroke="${acc}" stroke-width="2" rx="4"/>`;
+    s+=`<text x="${cx+2+(tW/2)}" y="${y+(tableStyle==='compact'?24:31)}" fill="${isLight?'#fff':acc}" font-family="Arial" font-size="${tableStyle==='compact'?13:15}" font-weight="900" text-anchor="middle">${race.t||'—'}</text>`;
+    
     cx+=cols[4];
     const typeTxt=isC?'—':isS?'SPRINT':'GRAND PRIX';
-    s+=`<text x="${cx+4}" y="${y+32}" fill="${isC?tc.ca:isS?tc.sp:(isLight?'#6080a0':tc.gp)}" font-family="Arial" font-size="12" font-weight="700">${typeTxt}</text>`;
+    s+=`<text x="${cx+4}" y="${y+(tableStyle==='compact'?26:32)}" fill="${isC?tc.ca:isS?tc.sp:(isLight?'#6080a0':tc.gp)}" font-family="Arial" font-size="${tableStyle==='compact'?11:12}" font-weight="700">${typeTxt}</text>`;
+    
     cx+=cols[5];
-    s+=`<text x="${cx+4}" y="${y+32}" fill="${isLight?'#8090a8':'#555'}" font-family="Arial" font-size="10" font-weight="600">${race.ds||''}</text>`;
+    s+=`<text x="${cx+4}" y="${y+(tableStyle==='compact'?26:32)}" fill="${isLight?'#8090a8':'#666'}" font-family="Arial" font-size="10" font-weight="600">${race.ds||''}</text>`;
+    
     cx+=cols[6];
-    s+=`<text x="${cx+4}" y="${y+32}" fill="${race.w?(T==='gold'?'#d4af37':T==='emerald'?'#00c850':tx):'rgba(255,255,255,.1)'}" font-family="Arial" font-size="12" font-weight="700">${race.w||'—'}</text>`;
+    s+=`<text x="${cx+4}" y="${y+(tableStyle==='compact'?26:32)}" fill="${race.w?(T==='gold'?'#d4af37':T==='emerald'?'#00c850':tx):'rgba(255,255,255,.1)'}" font-family="Arial" font-size="${tableStyle==='compact'?11:12}" font-weight="700">${race.w||'—'}</text>`;
   });
+  
   const ly=hH+races.length*(RH+4)+8;
   let lx=14;
   [[tc.gp,'GRAND PRIX'],[tc.sp,'SPRINT'],[tc.ca,'ANULOWANY']].forEach(([c,l])=>{
     s+=`<rect x="${lx}" y="${ly+6}" width="14" height="14" fill="${c}" rx="2"/>`;
-    s+=`<text x="${lx+20}" y="${ly+17}" fill="${isLight?'#9aaac0':'#333'}" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1">${l}</text>`;
+    s+=`<text x="${lx+20}" y="${ly+17}" fill="${isLight?'#9aaac0':'#555'}" font-family="Arial" font-size="9" font-weight="700" letter-spacing="1">${l}</text>`;
     lx+=120;
   });
   s+=`<rect y="5" x="0" width="${W}" height="2" fill="${acc}" opacity=".3" transform="translate(0,${H-7})"/>`;
